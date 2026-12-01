@@ -1,6 +1,7 @@
 from src.data_ingestion import data_ingestion
 from src.data_preprocessing import data_preprocessing
 from src.logger import logger
+from src.model_builder import model_building
 
 
 def main():
