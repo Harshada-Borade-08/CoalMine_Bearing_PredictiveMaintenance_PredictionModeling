@@ -1,0 +1,69 @@
+2026-12-02 00:23:31 | INFO | __main__:main:11 | Data ingestion started
+2026-12-02 00:23:31 | INFO | src.data_ingestion:data_ingestion:23 | Data Ingestion Completed with (50000, 30)
+2026-12-02 00:23:31 | INFO | src.data_ingestion:data_ingestion:24 | Data Columns: Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-02 00:23:31 | INFO | __main__:main:15 | Columns: ['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id', 'vibration_rms', 'vibration_peak', 'vibration_kurtosis', 'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude', 'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature', 'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity', 'dust_concentration', 'moisture_level', 'operating_hours', 'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours', 'last_maintenance_hours', 'previous_failure_count', 'seal_condition_score', 'bearing_age_months', 'failure_within_7_days']
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:17 | Data Preprocessing Started......
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:36 | Independent Columns: ['vibration_rms', 'vibration_peak', 'vibration_kurtosis', 'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude', 'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature', 'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity', 'dust_concentration', 'moisture_level', 'operating_hours', 'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours', 'last_maintenance_hours', 'previous_failure_count', 'seal_condition_score', 'bearing_age_months']
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:37 | Target Column: failure_within_7_days
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:47 | After data split into train and test : the train Data | test Data -----> (15000, 24)
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:59 | Numerical Columns: ['vibration_rms', 'vibration_peak', 'vibration_kurtosis', 'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude', 'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature', 'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity', 'dust_concentration', 'moisture_level', 'operating_hours', 'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours', 'last_maintenance_hours', 'previous_failure_count', 'seal_condition_score', 'bearing_age_months']
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:60 | Categorical Columns: []
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:86 | Data Transformation Completed
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:96 | Before balanced the Target Column: (35000,) | After Balance the Target column : (65760,)
+2026-12-02 00:23:31 | INFO | src.data_preprocessing:data_preprocessing:100 | Data Preprocessing Completed Successfully....
+2026-12-02 00:23:31 | INFO | __main__:main:19 | X_train_resample Shape: (65760, 24)
+2026-12-02 00:23:31 | INFO | __main__:main:20 | X_test_transform Shape: (15000, 24)
+2026-12-02 00:23:31 | INFO | __main__:main:21 | y_train_resample Shape: (65760,)
+2026-12-02 00:23:31 | INFO | __main__:main:22 | y_test Shape: (15000,)
+2026-12-02 00:23:31 | INFO | __main__:main:24 | Data preprocessing completed successfully
+2026-12-02 00:23:31 | INFO | src.model_builder:model_building:7 | Model Building Started with FLAML AutoML...
+2026-12-02 00:28:48 | INFO | src.model_builder:model_building:27 | Model Training Completed Successfully
+2026-12-02 00:28:48 | INFO | src.model_builder:model_building:28 | Best Estimator: lgbm
+2026-12-02 00:28:49 | INFO | src.model_builder:model_building:29 | Best Config: {'n_estimators': 461, 'num_leaves': 796, 'min_child_samples': 7, 'learning_rate': np.float64(0.17389622473284833), 'log_max_bin': 10, 'colsample_bytree': 1.0, 'reg_alpha': 0.0009765625, 'reg_lambda': np.float64(0.021190625125291313)}
+2026-12-02 00:28:49 | INFO | src.model_builder:model_building:30 | Best Validation Loss: 0.001822046765866947
+2026-12-02 00:28:49 | INFO | __main__:main:34 | Model building completed successfully
+2026-12-02 00:28:49 | INFO | src.model_predictor:model_predict:6 | Model Prediction Started...
+2026-12-02 00:28:49 | INFO | src.model_predictor:model_predict:11 | Model Prediction Completed Successfully
+2026-12-02 00:28:49 | INFO | __main__:main:42 | Model prediction completed successfully
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:14 | Model Evaluation Started...
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:24 | Accuracy: 0.9873
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:25 | Precision: 0.9456
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:26 | Recall: 0.8356
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:27 | F1 Score: 0.8872
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:29 | Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.99      1.00      0.99     14106
+           1       0.95      0.84      0.89       894
+
+    accuracy                           0.99     15000
+   macro avg       0.97      0.92      0.94     15000
+weighted avg       0.99      0.99      0.99     15000
+
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:30 | Confusion Matrix:
+[[14063    43]
+ [  147   747]]
+2026-12-02 00:28:49 | INFO | src.model_evaluator:model_evaluate:32 | Model Evaluation Completed Successfully
+2026-12-02 00:28:49 | INFO | __main__:main:50 | Model evaluation completed successfully
+2026-12-02 00:28:49 | INFO | __main__:main:51 | Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.99      1.00      0.99     14106
+           1       0.95      0.84      0.89       894
+
+    accuracy                           0.99     15000
+   macro avg       0.97      0.92      0.94     15000
+weighted avg       0.99      0.99      0.99     15000
+
+2026-12-02 00:28:49 | INFO | __main__:main:52 | Confusion Matrix:
+[[14063    43]
+ [  147   747]]
